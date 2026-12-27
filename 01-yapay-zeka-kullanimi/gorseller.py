@@ -383,3 +383,27 @@ def gecis(kucuk, buyuk, onceki_fark, gecmis):
     ax.set(xlim=(-.15, 12), ylim=(12, 26), xticks=[0, 2, 4, 6, 8, 10, 12], yticks=[15, 20, 25]); ax.set_xticklabels([f"%{v}" for v in range(0, 13, 2)], fontsize=11); ax.set_yticklabels(["15", "20", "25"], fontsize=11, color=GRI)
     ax.set_xlabel("Bir Yılda Üst Gruba Geçen Şirketlerin Kalan Küçük Şirketlere Oranı", fontsize=11.5, labelpad=9); ax.grid(axis="y", color=CIZGI, lw=.8); ax.set_axisbelow(True)
     return kaydet(fig, "11_buyuyen_sirketler")
+
+
+# 12. Yapay zekalı robot ve otonom araç: büyüklüğe ve sektöre göre
+def robotlar(boy, sektor):
+    """İki tablo da: satır grup adı, sütun TR ve AB (2026, robot ve otonom araç kullanan şirket oranı)."""
+    fig = cerceve("Yapay zekalı robotta Türkiye AB'nin önünde, fark küçük şirketlerde", "Yapay zekalı robot, otonom araç veya drone kullanan şirketlerin oranı, 2026",
+                  "Kaynak: Eurostat, isoc_e_aits ve isoc_e_aitn. Finans sektörü hariç, sektörler 10 ve üzeri çalışan. Oran robot sayısını göstermez.\nSu ve atık yönetiminin Türkiye verisi gizli olduğu için bu sektör grafikte yer almamaktadır.", boyut=(12.4, 7.4))
+    for t, ad, a, b, sol, sinir in ((boy, "Şirket Büyüklüğüne Göre", 0, .43, 1.75, 14), (sektor.sort_values("TR"), "Sektöre Göre", .47, 1, 2.75, 11)):
+        ax = eksen(fig, sol=a, sag=b, bosluk=(sol, .1, .1, .95))
+        for i, (_, r) in enumerate(t.iterrows()):
+            ax.plot([r.TR, r.AB], [i, i], color=CIZGI, lw=6, solid_capstyle="round", zorder=1)
+            for v, d, c, m in ((r.TR, r.AB, TURUNCU, "o"), (r.AB, r.TR, PETROL, "s")):
+                esit = r.TR == r.AB
+                sag = v > d or (esit and c == TURUNCU)
+                y = i + (.07 if c == TURUNCU else -.07) * esit          # eşit oranlarda iki işaret de görünsün
+                ax.scatter(v, y, s=120, marker=m, color=c, ec=ZEMIN, lw=1.5, zorder=3)
+                ax.annotate(yuzde(v), (v, y), xytext=(10 if sag else -10, 0), textcoords="offset points", ha="left" if sag else "right", va="center", fontsize=11, weight="bold", color=c)
+        ax.set(xlim=(-1.6, sinir), ylim=(-.6, len(t) - .4), xticks=[], yticks=range(len(t)))
+        ax.set_yticklabels([baslik_yaz(k) for k in t.index], fontsize=11)
+        x0, _, x1, y1 = fig.alan; h = fig.get_size_inches()[1]
+        fig.text(x0 + (x1 - x0) * a, y1 - .72 / h, ad, fontsize=12.5, weight="bold", va="center")
+    fig.legend(handles=[Line2D([], [], ls="", marker=m, color=c, ms=9, label=l) for m, c, l in (("o", TURUNCU, "Türkiye"), ("s", PETROL, "Avrupa Birliği"))],
+               frameon=False, ncols=2, loc="upper left", bbox_to_anchor=(x0 - .012, y1 - .02 / h), fontsize=12, handletextpad=.2)
+    return kaydet(fig, "12_robotlar")

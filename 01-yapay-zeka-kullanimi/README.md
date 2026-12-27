@@ -12,6 +12,7 @@ Küçük ve orta ölçekli şirketler yapay zeka kullanımında büyük şirketl
 - Türkiye'de orta ölçekli şirketlerle büyük şirketler arasındaki fark 5,6 puan açıldı. AB genelinde neredeyse değişmedi (−0,2 puan).
 - Yapay zekayı değerlendirip kullanmayan küçük şirketlerin en sık belirttiği neden uzmanlık eksikliği (%74,8), büyük şirketlerin ise veri koruma ve gizlilik (%71,3).
 - Küçük şirketlerin %80'i yapay zekayı ne kullanıyor ne de değerlendirmiş.
+- Yapay zekalı robot, otonom araç veya drone kullanımında Türkiye AB'nin üstünde (%3,1'e %1,7). Fark küçük şirketlerde: %2,9'a %1,2.
 
 ![Şirket büyüklüğüne göre yapay zeka kullanımı](grafikler/3_kucuk_orta_buyuk.png)
 

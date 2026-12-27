@@ -12,6 +12,7 @@ Are small and medium-sized firms catching up with large firms in using AI? Do th
 - In Türkiye, the gap between medium-sized and large firms widened by 5.6 points. Across the EU it barely changed (−0.2 points).
 - Among small firms that considered AI but do not use it, the most common reason is a lack of expertise (74.8%). Among large firms it is data protection and privacy (71.3%).
 - 80% of small firms in Türkiye neither use AI nor have considered it.
+- Türkiye is ahead of the EU in AI-enabled robots, self-driving vehicles and drones (3.1% against 1.7% of firms). The lead is in small firms: 2.9% against 1.2%.
 
 ![AI use by firm size](grafikler/en/3_kucuk_orta_buyuk.png)
 

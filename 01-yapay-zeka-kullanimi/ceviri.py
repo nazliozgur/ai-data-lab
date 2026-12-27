@@ -4,6 +4,11 @@ from matplotlib.text import Text
 
 S = "Source: Eurostat, isoc_e_aits. Financial sector excluded"
 SOZLUK = {
+    "Yapay Zekalı Robotta Türkiye AB'nin Önünde, Fark Küçük Şirketlerde": "Türkiye Is Ahead of the EU in AI-Enabled Robots, and the Lead Is in Small Firms",
+    "Yapay zekalı robot, otonom araç veya drone kullanan şirketlerin oranı, 2026": "Share of firms using AI-enabled robots, self-driving vehicles or drones, 2026",
+    "Kaynak: Eurostat, isoc_e_aits ve isoc_e_aitn. Finans sektörü hariç, sektörler 10 ve üzeri çalışan. Oran robot sayısını göstermez.\nSu ve atık yönetiminin Türkiye verisi gizli olduğu için bu sektör grafikte yer almamaktadır.": "Source: Eurostat, isoc_e_aits and isoc_e_aitn. Financial sector excluded, sectors cover 10 or more employees. The share does not show the number of robots.\nWater and waste management is left out because the figure for Türkiye is confidential.",
+    "Büyük (250+)": "Large (250+)", "Orta (50-249)": "Medium (50-249)", "Küçük (10-49)": "Small (10-49)",
+    "Şirket Büyüklüğüne Göre": "By Firm Size", "Sektöre Göre": "By Sector",
     "%15'in Altı": "Below 15%", "%45 ve Üzeri": "45% and above", "Veri Yok": "No data", "2022\nVeri Yok": "2022\nNo data",
     "%35-45": "35-45%", "%25-35": "25-35%", "%15-25": "15-25%",
     "10 ve üzeri çalışanı olan şirketlerde sektöre göre yapay zeka kullanım oranı, 2026": "Share of firms using AI by sector, 10 or more employees, 2026",

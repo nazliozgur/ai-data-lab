@@ -51,7 +51,7 @@ Bütün grafikler notebook çalışınca `grafikler/` klasöründe yeniden oluş
 ## Sınırlar
 
 - Sonuçlar anket oranlarına dayanıyor, neden-sonuç ilişkisi göstermiyor.
-- Bu tablolar için hata payı yayımlanmamış. Ülke sayımında kullanılan ±2 puan eşiği bu çalışma için belirlendi.
+- Bu tabloların hata payına ulaşılamadı. Ülke sayımında kullanılan ±2 puan eşiği bu çalışma için belirlendi.
 - 10'dan az çalışanı olan şirketler ve Eurostat tablolarında finans sektörü kapsam dışı.
 
 ## Kaynaklar ve Lisans

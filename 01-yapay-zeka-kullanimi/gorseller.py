@@ -10,9 +10,10 @@ from matplotlib.patches import Rectangle
 ZEMIN, KOYU, PETROL, GRI, TURUNCU = "#FAF9F5", "#102640", "#00796E", "#51667C", "#C44020"
 CIZGI, ACIK, HAFIF = "#D9DEE3", "#EDEFF0", "#B4BEC8"
 RAMPA = ["#E3F0ED", "#B5D9D2", "#7DBBB1", "#3B988C", "#00655C"]
-GRAFIK = Path("grafikler")
+KLASOR = Path(__file__).resolve().parent
+GRAFIK = KLASOR / "grafikler"
 
-for f in Path("yazi_tipi").glob("*.otf"):
+for f in (KLASOR / "yazi_tipi").glob("*.otf"):
     font_manager.fontManager.addfont(f)
 plt.rcParams.update({
     "font.family": "Inter", "text.color": KOYU, "axes.labelcolor": GRI, "xtick.color": GRI, "ytick.color": KOYU,
@@ -37,7 +38,7 @@ def baslik_yaz(s):
 def ek(n):
     """31 -> 31'in, 19 -> 19'unda gibi ekler için bulunma hâli."""
     if n % 10: return {1: "inde", 2: "sinde", 3: "ünde", 4: "ünde", 5: "inde", 6: "sında", 7: "sinde", 8: "inde", 9: "unda"}[n % 10]
-    return {10: "unda", 20: "sinde", 30: "unda"}[n]
+    return {0: "ında", 10: "unda", 20: "sinde", 30: "unda", 40: "ında"}[n]
 
 
 def cerceve(baslik, alt, kaynak, kart=None, boyut=(11, 7), alan=None, seri="AI DATA LAB / 01"):
@@ -350,3 +351,23 @@ def sektorler(t):
     fig.legend(handles=[Line2D([], [], ls="", marker=m, color=c, ms=9, label=l) for m, c, l in (("o", TURUNCU, "Türkiye"), ("s", PETROL, "Avrupa Birliği"))],
                frameon=False, ncols=2, loc="upper left", bbox_to_anchor=(x0 - .012, y1 - .05 / h), fontsize=12, handletextpad=.2)
     return kaydet(fig, "10_sektorler")
+
+
+# 11. Büyüyüp orta gruba geçen küçük şirketler farkı ne kadar etkileyebilir?
+def gecis(kucuk, buyuk, onceki_fark):
+    """Orta gruba geçen şirketler küçük gruba geri eklenir, büyük şirketlerle fark yeniden hesaplanır (varsayımsal)."""
+    m = np.linspace(0, 12, 241)
+    fark = lambda q: buyuk - (kucuk * 100 + q * m) / (100 + m)
+    esik = 100 * (buyuk - onceki_fark - kucuk) / (100 - (buyuk - onceki_fark))      # geçenlerin hepsi kullanıyorsa
+    fig = cerceve("Farkın açılmasını yalnız büyüyen küçük şirketlerle açıklamak zor",
+                  "Senaryo: bir yılda orta gruba geçen küçük şirketler yine küçük grupta sayılsaydı, büyük şirketlerle fark kaç puan olurdu?",
+                  "Kaynak: Eurostat, isoc_e_aits verisiyle yapılan varsayımsal hesap, Türkiye 2026. Geçiş oranına ilişkin resmî veri bulunamadı.", boyut=(12.4, 6.8))
+    ax = eksen(fig, bosluk=(.55, .75, 2.6, .35))
+    ax.axhline(onceki_fark, color=GRI, lw=1.4, ls=(0, (5, 4))); ax.text(.15, onceki_fark - .35, f"2025 farkı: {sayi(onceki_fark)} puan", fontsize=11.5, color=GRI, va="top")
+    for q, c, ad in ((buyuk, KOYU, f"Geçenlerin {yuzde(buyuk)}'ü\nyapay zeka kullanıyorsa\n(büyük şirketler kadar)"), (100, TURUNCU, "Geçenlerin hepsi\nyapay zeka kullanıyorsa\n(en uç durum)")):
+        ax.plot(m, fark(q), color=c, lw=3); ax.annotate(ad, (12, fark(q)[-1]), xytext=(12, 0), textcoords="offset points", va="center", fontsize=11.5, color=c, weight="bold", linespacing=1.35)
+    ax.scatter(0, buyuk - kucuk, s=110, color=KOYU, zorder=4); ax.annotate(f"2026 farkı: {sayi(buyuk - kucuk)} puan", (0, buyuk - kucuk), xytext=(12, 13), textcoords="offset points", fontsize=11.5, weight="bold")
+    ax.scatter(esik, onceki_fark, s=110, color=TURUNCU, zorder=4); ax.annotate(yuzde(esik), (esik, onceki_fark), xytext=(6, 14), textcoords="offset points", fontsize=15, weight="bold", color=TURUNCU)
+    ax.set(xlim=(-.15, 12), ylim=(12, 26), xticks=[0, 2, 4, 6, 8, 10, 12], yticks=[15, 20, 25]); ax.set_xticklabels([f"%{v}" for v in range(0, 13, 2)], fontsize=11); ax.set_yticklabels(["15", "20", "25"], fontsize=11, color=GRI)
+    ax.set_xlabel("Bir Yılda Orta Gruba Geçen Şirketlerin Kalan Küçük Şirketlere Oranı", fontsize=11.5, labelpad=9); ax.grid(axis="y", color=CIZGI, lw=.8); ax.set_axisbelow(True)
+    return kaydet(fig, "11_buyuyen_sirketler")

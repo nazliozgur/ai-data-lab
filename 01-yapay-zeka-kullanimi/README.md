@@ -2,9 +2,7 @@
 
 Küçük ve orta ölçekli şirketler yapay zeka kullanımında büyük şirketleri yakalıyor mu? Önlerindeki engeller aynı mı? Bu çalışma, Eurostat ve TÜİK verileriyle Türkiye'yi Avrupa Birliği ve diğer Avrupa ülkeleriyle karşılaştırıyor.
 
-**Nazlı Özgür · Aralık 2026** · [Notebook](yapay_zeka_kullanimi.ipynb)
-
-*English summary: AI use nearly doubled among firms in Türkiye between 2025 and 2026 (7.4% to 13.9%). Small firms grew faster than large ones, yet the percentage-point gap between them widened from 16.9 to 23.7. The same pattern holds in 19 of 31 European countries.*
+**Nazlı Özgür · Aralık 2026** · [Notebook](yapay_zeka_kullanimi.ipynb) · [English](README.en.md)
 
 ## Bulgular
 
@@ -45,8 +43,9 @@ Bütün grafikler notebook çalışınca `grafikler/` klasöründe yeniden oluş
 |---|---|
 | `yapay_zeka_kullanimi.ipynb` | Veri kontrolleri, analiz, kaynak taraması ve sonuç |
 | `gorseller.py` | Grafik fonksiyonları |
+| `ceviri.py` | Grafiklerin İngilizce metinleri |
 | `veri/` | Ham tablolar ve harita sınırları |
-| `grafikler/` | Notebook'un ürettiği görseller |
+| `grafikler/` | Notebook'un ürettiği görseller, İngilizceleri `grafikler/en/` içinde |
 
 ## Sınırlar
 

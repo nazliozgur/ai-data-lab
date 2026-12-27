@@ -1,11 +1,13 @@
 """AI Data Lab 01: bütün grafikler. Geniş görsel ve dikey kart aynı fonksiyondan üretilir."""
 from pathlib import Path
 import json
+import pickle
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
+from ceviri import ingilizce
 
 ZEMIN, KOYU, PETROL, GRI, TURUNCU = "#FAF9F5", "#102640", "#00796E", "#51667C", "#C44020"
 CIZGI, ACIK, HAFIF = "#D9DEE3", "#EDEFF0", "#B4BEC8"
@@ -78,8 +80,13 @@ def eksen(fig, sol=0, alt=0, sag=1, ust=1, bosluk=(.0, .5, .0, .3)):
 
 
 def kaydet(fig, ad):
-    GRAFIK.mkdir(parents=True, exist_ok=True)
-    fig.savefig(GRAFIK / f"{ad}.png", dpi=120 if fig.kart else 170)
+    """Türkçe görseli grafikler/, İngilizcesini grafikler/en/ klasörüne yazar."""
+    dpi = 120 if fig.kart else 170
+    (GRAFIK / "en").mkdir(parents=True, exist_ok=True)
+    fig.savefig(GRAFIK / f"{ad}.png", dpi=dpi)
+    en = pickle.loads(pickle.dumps(fig))
+    ingilizce(en).savefig(GRAFIK / "en" / f"{ad}.png", dpi=dpi)
+    plt.close(en)
     return fig
 
 
@@ -190,7 +197,7 @@ def ulkeler(z, AD, esik=2.0, kart=None, etiket=("TR", "RS", "NL", "PL", "LU")):
         if i == "TR": continue
         ax.scatter(r.dp, r.dr, s=110, fc=KOYU if ters[i] else "white", ec="white" if ters[i] else GRI, lw=1.2 if ters[i] else 1.8, alpha=.9, zorder=4)
     ax.scatter(z.dp["TR"], z.dr["TR"], s=290, fc=TURUNCU, ec="white", lw=2.2, zorder=6)
-    yer = {"TR": (0, -24), "RS": (-14, 0), "NL": (0, 16), "PL": (0, 16), "LU": (8, 34 if kart else 30)}
+    yer = {"TR": (0, -24), "RS": (-14, 0), "NL": (0, -16), "PL": (0, 16), "LU": (8, 34 if kart else 30)}
     for i in etiket:
         if i in z.index:
             ax.annotate(AD[i], (z.dp[i], z.dr[i]), xytext=yer.get(i, (0, 15)), textcoords="offset points", ha="right" if i == "RS" else "left" if i == "LU" else "center", va="center",

@@ -43,7 +43,7 @@ The notebook redraws every chart in Turkish and English.
 ## Limitations
 
 - The results rest on survey shares and do not show cause and effect.
-- No margins of error are published for these tables. The ±2 point threshold used in the country count was set for this study.
+- Margins of error for these tables could not be found. The ±2 point threshold used in the country count was set for this study.
 - Firms with fewer than 10 employees are not covered. The Eurostat tables also exclude the financial sector.
 
 ## Sources and License

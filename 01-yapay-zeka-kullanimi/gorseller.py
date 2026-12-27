@@ -354,20 +354,25 @@ def sektorler(t):
 
 
 # 11. Büyüyüp orta gruba geçen küçük şirketler farkı ne kadar etkileyebilir?
-def gecis(kucuk, buyuk, onceki_fark):
-    """Orta gruba geçen şirketler küçük gruba geri eklenir, büyük şirketlerle fark yeniden hesaplanır (varsayımsal)."""
+def gecis(kucuk, buyuk, onceki_fark, gecmis):
+    """gecmis: 2005-2011 geçiş hızı (yıllık yaklaşık). Orta gruba geçen şirketler küçük gruba geri eklenir, büyük şirketlerle fark yeniden hesaplanır (varsayımsal)."""
     m = np.linspace(0, 12, 241)
     fark = lambda q: buyuk - (kucuk * 100 + q * m) / (100 + m)
     esik = 100 * (buyuk - onceki_fark - kucuk) / (100 - (buyuk - onceki_fark))      # geçenlerin hepsi kullanıyorsa
     fig = cerceve("Farkın açılmasını yalnız büyüyen küçük şirketlerle açıklamak zor",
-                  "Senaryo: bir yılda orta gruba geçen küçük şirketler yine küçük grupta sayılsaydı, büyük şirketlerle fark kaç puan olurdu?",
-                  "Kaynak: Eurostat, isoc_e_aits verisiyle yapılan varsayımsal hesap, Türkiye 2026. Geçiş oranına ilişkin resmî veri bulunamadı.", boyut=(12.4, 6.8))
+                  "Senaryo: bir yılda üst gruba geçen küçük şirketler yine küçük grupta sayılsaydı, büyük şirketlerle fark kaç puan olurdu?",
+                  "Kaynak: Eurostat, isoc_e_aits (2026) ve OECD (2014), Tablo 5A verileriyle yapılan varsayımsal hesap. Geçmiş geçiş hızı 2005-2011 dönemine ait\naltı yıllık orandan türetilmiştir, bankalarla kredi ilişkisi olan şirketleri kapsar ve güncel hızı göstermez.", boyut=(12.4, 6.8))
     ax = eksen(fig, bosluk=(.55, .75, 2.6, .35))
     ax.axhline(onceki_fark, color=GRI, lw=1.4, ls=(0, (5, 4))); ax.text(.15, onceki_fark - .35, f"2025 farkı: {sayi(onceki_fark)} puan", fontsize=11.5, color=GRI, va="top")
     for q, c, ad in ((buyuk, KOYU, f"Geçenlerin {yuzde(buyuk)}'ü\nyapay zeka kullanıyorsa\n(büyük şirketler kadar)"), (100, TURUNCU, "Geçenlerin hepsi\nyapay zeka kullanıyorsa\n(en uç durum)")):
         ax.plot(m, fark(q), color=c, lw=3); ax.annotate(ad, (12, fark(q)[-1]), xytext=(12, 0), textcoords="offset points", va="center", fontsize=11.5, color=c, weight="bold", linespacing=1.35)
+    ax.axvline(gecmis, color=PETROL, lw=1.6, ls=(0, (2, 3)), zorder=1)
+    ax.text(gecmis - .12, 12.4, f"Türkiye, 2005-2011\ngeçiş hızı: yaklaşık {yuzde(gecmis)}", fontsize=11.5, color=PETROL, weight="bold", ha="right", linespacing=1.35)
+    for q, c in ((buyuk, KOYU), (100, TURUNCU)):
+        v = buyuk - (kucuk * 100 + q * gecmis) / (100 + gecmis)
+        ax.scatter(gecmis, v, s=70, fc=ZEMIN, ec=c, lw=2.2, zorder=5); ax.annotate(sayi(v), (gecmis, v), xytext=(8, 11), textcoords="offset points", fontsize=12, weight="bold", color=c)
     ax.scatter(0, buyuk - kucuk, s=110, color=KOYU, zorder=4); ax.annotate(f"2026 farkı: {sayi(buyuk - kucuk)} puan", (0, buyuk - kucuk), xytext=(12, 13), textcoords="offset points", fontsize=11.5, weight="bold")
     ax.scatter(esik, onceki_fark, s=110, color=TURUNCU, zorder=4); ax.annotate(yuzde(esik), (esik, onceki_fark), xytext=(6, 14), textcoords="offset points", fontsize=15, weight="bold", color=TURUNCU)
     ax.set(xlim=(-.15, 12), ylim=(12, 26), xticks=[0, 2, 4, 6, 8, 10, 12], yticks=[15, 20, 25]); ax.set_xticklabels([f"%{v}" for v in range(0, 13, 2)], fontsize=11); ax.set_yticklabels(["15", "20", "25"], fontsize=11, color=GRI)
-    ax.set_xlabel("Bir Yılda Orta Gruba Geçen Şirketlerin Kalan Küçük Şirketlere Oranı", fontsize=11.5, labelpad=9); ax.grid(axis="y", color=CIZGI, lw=.8); ax.set_axisbelow(True)
+    ax.set_xlabel("Bir Yılda Üst Gruba Geçen Şirketlerin Kalan Küçük Şirketlere Oranı", fontsize=11.5, labelpad=9); ax.grid(axis="y", color=CIZGI, lw=.8); ax.set_axisbelow(True)
     return kaydet(fig, "11_buyuyen_sirketler")
